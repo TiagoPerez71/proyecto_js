@@ -1,7 +1,27 @@
 body{
   font-family: arial;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2fb350 0%, #764ba2 100%);
 }
 
+.container {
+  width: 100%;
+  max-width: 600px;
+  background-color: aliceblue;
+  border: 3px solid rgb(167, 167, 167);
+  border-radius: 20px;
+  padding: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 .todo-grid,
 .todo-input-grid{
@@ -38,4 +58,72 @@ body{
   font-size: 15px;
   cursor: pointer;
   padding: 10px 0px;
+}
+
+/* Tablets y pantallas medianas (hasta 768px) */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .todo-grid,
+  .todo-input-grid{
+    grid-template-columns: 1fr 120px 80px;
+    column-gap: 8px;
+  }
+
+  .name-input,
+  .due-date-input,
+  .add-todo-button,
+  .delete-todo-button{
+    font-size: 14px;
+  }
+}
+
+/* Móviles (hasta 480px) */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  .todo-grid,
+  .todo-input-grid{
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+
+  .name-input,
+  .due-date-input{
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .add-todo-button,
+  .delete-todo-button{
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .todo-grid > div {
+    padding: 8px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+  }
+}
+
+/* Pantallas muy pequeñas (hasta 320px) */
+@media (max-width: 320px) {
+  body {
+    padding: 5px;
+  }
+
+  .name-input,
+  .due-date-input,
+  .add-todo-button,
+  .delete-todo-button{
+    font-size: 14px;
+    padding: 10px;
+  }
 }

@@ -1,9 +1,19 @@
-// Cargar datos del localStorage al inicializar
-let todoList = JSON.parse(localStorage.getItem('todoList')) || [];
+// Variable global para la lista de tareas
+let todoList = [];
 
-renderTodoList()
+// Esperar a que el DOM esté completamente cargado
+document.addEventListener('DOMContentLoaded', async function() {
+  // Cargar datos del localStorage al inicializar
+  const stored = localStorage.getItem('todoList');
+  if (stored) {
+    todoList = JSON.parse(stored);
+  }
+  
+  // Renderizar la lista inicial
+  await renderTodoList();
+});
 
-function renderTodoList() {
+async function renderTodoList() {
   let todoListHTML = ``;
 
   todoList.forEach(function(todoObject, index) {
@@ -17,10 +27,11 @@ function renderTodoList() {
     `;
     todoListHTML += html;
   });
+  
   document.querySelector(`.js-todo-list`).innerHTML = todoListHTML;
 }
 
-function addTodo() {
+async function addTodo() {
   const inputElement = document.querySelector(`.js-name-input`);
   const name = inputElement.value;
 
@@ -28,7 +39,16 @@ function addTodo() {
   const dueDate = dateInputElement.value;
   
   if (!inputElement.value || !dateInputElement.value) {
-    alert('Por favor completa todos los campos');
+    // Notificación de advertencia
+    Toastify({
+      text: "⚠️ Por favor completa todos los campos",
+      duration: 3000,
+      gravity: "top",
+      position: "center",
+      style: {
+        background: "linear-gradient(to right, #ff6b6b, #ee5a6f)",
+      }
+    }).showToast();
     return;
   }
 
@@ -37,29 +57,54 @@ function addTodo() {
     dueDate
   });
 
-  // Guardar en localStorage
-  saveToLocalStorage();
+  // Guardar en localStorage de forma asíncrona
+  await saveToLocalStorage();
 
   inputElement.value = ``;
   dateInputElement.value = '';
 
-  renderTodoList();
+  await renderTodoList();
+  
+  // Notificación de éxito
+  Toastify({
+    text: "¡Tarea agregada con éxito!",
+    duration: 3000,
+    gravity: "top",
+    position: "center",
+    style: {
+      background: "linear-gradient(to right, #00b09b, #96c93d)",
+    }
+  }).showToast();
 }
 
-function deleteTodo(index) {
+async function deleteTodo(index) {
   todoList.splice(index, 1);
   // Guardar en localStorage después de eliminar
-  saveToLocalStorage();
-  renderTodoList();
+  await saveToLocalStorage();
+  await renderTodoList();
+  
+  // Notificación de eliminación
+  Toastify({
+    text: "Tarea eliminada",
+    duration: 3000,
+    gravity: "top",
+    position: "center",
+    style: {
+      background: "linear-gradient(to right, #f52032ff, #f75206ff)",
+    }
+  }).showToast();
 }
 
-function saveToLocalStorage() {
-  localStorage.setItem('todoList', JSON.stringify(todoList));
+async function saveToLocalStorage() {
+  return new Promise((resolve) => {
+    localStorage.setItem('todoList', JSON.stringify(todoList));
+    resolve();
+  });
 }
 
 // Función opcional para limpiar todo el localStorage
-function clearAllTodos() {
+async function clearAllTodos() {
   todoList = [];
-  saveToLocalStorage();
-  renderTodoList();
+  await saveToLocalStorage();
+  await renderTodoList();
 }
